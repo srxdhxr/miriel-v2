@@ -1,0 +1,42 @@
+{
+  "name": "miriel-chat-widget",
+  "version": "1.0.0",
+  "description": "A minimal, modern chat widget for AI-powered conversations with source citations",
+  "main": "miriel-chat-embed.js",
+  "scripts": {
+    "build": "echo 'No build step required - pure vanilla JS'",
+    "serve": "python -m http.server 8080",
+    "demo": "open demo.html || start demo.html || xdg-open demo.html"
+  },
+  "keywords": [
+    "chat",
+    "widget",
+    "ai",
+    "chatbot",
+    "embed",
+    "javascript",
+    "miriel"
+  ],
+  "author": "MIRIEL Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/miriel-chat-widget.git"
+  },
+  "files": [
+    "chat-widget.css",
+    "chat-widget.js",
+    "miriel-chat-embed.js",
+    "README.md",
+    "demo.html"
+  ],
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "browserslist": [
+    "Chrome >= 60",
+    "Firefox >= 60",
+    "Safari >= 12",
+    "Edge >= 79"
+  ]
+}

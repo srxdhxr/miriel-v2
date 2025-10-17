@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIRIEL Chat Widget Demo - Modern Glassmorphism Design</title>
+    <link rel="stylesheet" href="chat-widget.css">
+    <style>
+        /* Demo page styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(1deg); }
+            66% { transform: translateY(10px) rotate(-1deg); }
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 60px;
+            color: white;
+        }
+
+        .demo-header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #fff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .demo-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .demo-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .demo-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            transition: all 0.3s ease;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(31, 38, 135, 0.5);
+        }
+
+        .demo-card h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .demo-card p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .demo-card ul {
+            list-style: none;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .demo-card li {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .demo-card li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .cta-section {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+        }
+
+        .demo-instructions {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .demo-instructions h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .demo-instructions p {
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .demo-instructions .highlight {
+            background: rgba(99, 102, 241, 0.2);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .demo-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .demo-header p {
+                font-size: 1rem;
+            }
+            
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            
+            .demo-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .demo-card, .cta-section, .demo-instructions {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <header class="demo-header">
+            <h1>MIRIEL Chat Widget</h1>
+            <p>Experience the next generation of AI chat interfaces with our modern glassmorphism design. Elegant, translucent, and built for the future.</p>
+        </header>
+
+        <div class="demo-instructions">
+            <h3>🎯 Try the Demo</h3>
+            <p>Look for the <span class="highlight">💬 AI HELP</span> trigger button on the right edge of your screen. Click it to experience the Cursor-style chat drawer that slides in from the right with smooth animations.</p>
+            <p>Notice how the drawer stays fixed when you scroll, creates a subtle backdrop overlay, and features beautiful translucent effects that show content behind it.</p>
+        </div>
+
+        <div class="demo-content">
+            <div class="demo-card">
+                <h3>📐 Cursor-Style Interface</h3>
+                <p>Designed to work exactly like Cursor's AI chat with:</p>
+                <ul>
+                    <li>Right-edge trigger button that's always accessible</li>
+                    <li>Full-height drawer that slides in from the right</li>
+                    <li>Fixed positioning that stays put when scrolling</li>
+                    <li>Translucent backdrop showing content behind</li>
+                    <li>Smooth expand/collapse animations</li>
+                </ul>
+            </div>
+
+            <div class="demo-card">
+                <h3>🎨 Premium Animations</h3>
+                <p>Every interaction is crafted with smooth, professional animations:</p>
+                <ul>
+                    <li>Smooth scale and translate effects</li>
+                    <li>Hover animations with lift effects</li>
+                    <li>Focus states with glow feedback</li>
+                    <li>Cubic-bezier easing curves</li>
+                    <li>Mobile-optimized touch responses</li>
+                </ul>
+            </div>
+
+            <div class="demo-card">
+                <h3>📱 Responsive Excellence</h3>
+                <p>Designed to work beautifully across all devices:</p>
+                <ul>
+                    <li>Mobile-first responsive design</li>
+                    <li>Touch-friendly interaction areas</li>
+                    <li>Adaptive sizing and positioning</li>
+                    <li>Cross-browser compatibility</li>
+                    <li>Accessibility standards compliant</li>
+                </ul>
+            </div>
+
+            <div class="demo-card">
+                <h3>🔧 Easy Integration</h3>
+                <p>Simple to implement and customize:</p>
+                <ul>
+                    <li>Single script tag implementation</li>
+                    <li>Tenant-specific configurations</li>
+                    <li>Customizable branding options</li>
+                    <li>API key authentication support</li>
+                    <li>Multiple placement styles available</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>Ready to Integrate?</h2>
+            <p>Add this modern chat widget to your website with just a few lines of code. Your users will love the premium experience and smooth interactions.</p>
+            <button class="cta-button" onclick="openWidget()">
+                <span>💬</span>
+                Open Chat Drawer
+            </button>
+        </div>
+
+        <!-- Additional content to demonstrate fixed positioning on scroll -->
+        <div style="height: 100vh; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; margin: 40px 0; padding: 40px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+            <h2 style="color: white; text-align: center; margin-bottom: 20px;">Scroll Test Area</h2>
+            <p style="color: rgba(255, 255, 255, 0.8); text-align: center; max-width: 600px; line-height: 1.6;">
+                This section demonstrates how the chat drawer stays perfectly fixed when you scroll. Try opening the drawer and then scrolling up and down - notice how it maintains its position and the translucent effect shows the content behind it beautifully.
+            </p>
+        </div>
+
+        <footer class="footer">
+            <p>MIRIEL Chat Widget Demo • Modern AI Assistant Interface • Built with ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Configure the chat widget -->
+    <script>
+        window.MIRIEL_CHAT_CONFIG = {
+            apiEndpoint: '/api/v1/chat/sessions',
+            tenantId: '1',
+            title: 'Ask MIRIEL',
+            welcomeMessage: "Hello! I'm MIRIEL, your AI assistant. I'm here to help you with any questions about this demo. Try asking me about the widget features!",
+            placeholder: 'Ask me about the widget features...',
+            style: 'drawer',
+            position: 'bottom-right'
+        };
+
+        // Function to programmatically open the widget
+        function openWidget() {
+            if (window.mirielChat) {
+                window.mirielChat.openDrawer();
+            } else {
+                alert('Widget is loading... Please try again in a moment!');
+            }
+        }
+
+        // Add some demo interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add a subtle glow effect to cards on scroll
+            const cards = document.querySelectorAll('.demo-card');
+            
+            function addGlow() {
+                cards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.style.boxShadow = '0 15px 40px rgba(99, 102, 241, 0.3)';
+                        setTimeout(() => {
+                            card.style.boxShadow = '0 8px 32px rgba(31, 38, 135, 0.37)';
+                        }, 2000);
+                    }, index * 200);
+                });
+            }
+
+            // Trigger glow effect every 10 seconds
+            setInterval(addGlow, 10000);
+            
+            // Initial glow after 3 seconds
+            setTimeout(addGlow, 3000);
+        });
+    </script>
+
+    <!-- Load the chat widget -->
+    <script src="chat-widget.js"></script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIRIEL Widget Placement Examples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .demo-section {
+            padding: 40px 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .demo-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2563eb;
+            font-size: 24px;
+        }
+        
+        /* Fake website content */
+        .fake-header {
+            background: #1e293b;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .fake-nav {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .fake-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+        }
+        
+        .fake-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .fake-hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .fake-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .fake-section {
+            padding: 40px 0;
+        }
+        
+        .fake-sidebar {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        /* Widget placement styles */
+        .widget-hero-banner {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin: 20px auto;
+            border-radius: 12px;
+            max-width: 800px;
+        }
+        
+        .widget-hero-banner h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .widget-hero-banner p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .widget-inline {
+            background: white;
+            border: 2px solid #2563eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+        }
+        
+        .widget-sidebar {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .widget-header-bar {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .widget-floating-card {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            width: 350px;
+            max-height: 500px;
+            z-index: 1000;
+        }
+        
+        .widget-full-width {
+            background: #f8fafc;
+            border-top: 3px solid #2563eb;
+            border-bottom: 3px solid #2563eb;
+            padding: 30px 0;
+            margin: 40px 0;
+        }
+        
+        .placement-code {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            margin-top: 10px;
+            overflow-x: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .widget-floating-card {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                width: 100%;
+                margin: 20px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Bar Placement -->
+    <div class="widget-header-bar">
+        💬 Ask our AI assistant anything about Teachers FCU - Available 24/7
+    </div>
+    <div class="placement-code">
+        &lt;!-- Place at top of every page --&gt;<br>
+        &lt;div id="miriel-header-banner"&gt;&lt;/div&gt;<br>
+        &lt;script&gt;
+          window.MIRIEL_CHAT_CONFIG = {
+            container: '#miriel-header-banner',
+            style: 'header-banner'
+          };
+        &lt;/script&gt;
+    </div>
+
+    <!-- Fake Website Header -->
+    <div class="fake-header">
+        <div class="logo">Teachers FCU</div>
+        <nav class="fake-nav">
+            <a href="#">Checking</a>
+            <a href="#">Savings</a>
+            <a href="#">Loans</a>
+            <a href="#">Contact</a>
+        </nav>
+    </div>
+
+    <!-- Demo Section 1: Hero Banner Style -->
+    <div class="demo-section">
+        <h2 class="demo-title">1. Hero Banner Style - Perfect for Landing Pages</h2>
+        
+        <div class="widget-hero-banner">
+            <h2>Ask Teachers FCU AI Assistant</h2>
+            <p>Get instant answers about checking accounts, loans, membership, and more</p>
+            <!-- Chat widget would be embedded here -->
+            <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; margin-top: 15px;">
+                💬 Chat interface would appear here
+            </div>
+        </div>
+        
+        <div class="placement-code">
+            &lt;!-- In page content --&gt;<br>
+            &lt;div id="miriel-hero-chat"&gt;&lt;/div&gt;<br>
+            &lt;script&gt;
+              window.MIRIEL_CHAT_CONFIG = {
+                container: '#miriel-hero-chat',
+                style: 'hero-banner',
+                title: 'Ask Teachers FCU AI Assistant'
+              };
+            &lt;/script&gt;
+        </div>
+    </div>
+
+    <!-- Demo Section 2: Inline Content -->
+    <div class="demo-section">
+        <h2 class="demo-title">2. Inline Content Style - Blend with Website Content</h2>
+        
+        <div class="fake-content">
+            <h3>About Our Checking Accounts</h3>
+            <p>Teachers Federal Credit Union offers competitive checking accounts designed for educators and their families...</p>
+            
+            <div class="widget-inline">
+                <h4 style="color: #2563eb; margin-bottom: 10px;">❓ Have Questions About Our Checking Accounts?</h4>
+                <p style="margin-bottom: 15px;">Ask our AI assistant for instant answers about fees, requirements, benefits, and more.</p>
+                <!-- Chat widget would be embedded here -->
+                <div style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px dashed #2563eb;">
+                    💬 Inline chat interface would appear here
+                </div>
+            </div>
+            
+            <p>Our Smart Checking account earns interest while providing the flexibility you need...</p>
+        </div>
+        
+        <div class="placement-code">
+            &lt;!-- Anywhere in content --&gt;<br>
+            &lt;div id="miriel-inline-chat"&gt;&lt;/div&gt;<br>
+            &lt;script&gt;
+              window.MIRIEL_CHAT_CONFIG = {
+                container: '#miriel-inline-chat',
+                style: 'inline-content',
+                contextMessage: 'Ask about checking accounts'
+              };
+            &lt;/script&gt;
+        </div>
+    </div>
+
+    <!-- Demo Section 3: Sidebar Assistant -->
+    <div class="demo-section">
+        <h2 class="demo-title">3. Sidebar Assistant - Perfect for Product/Service Pages</h2>
+        
+        <div class="two-column">
+            <div>
+                <h3>Loan Information</h3>
+                <p>Discover our competitive auto loans, personal loans, and mortgage options designed specifically for educators and their families.</p>
+                
+                <div class="fake-section">
+                    <h4>Auto Loans</h4>
+                    <p>Rates as low as 2.99% APR for qualified members...</p>
+                </div>
+                
+                <div class="fake-section">
+                    <h4>Personal Loans</h4>
+                    <p>Quick approval process with flexible terms...</p>
+                </div>
+            </div>
+            
+            <div class="widget-sidebar">
+                <h4 style="color: #2563eb; margin-bottom: 15px;">🤖 Loan Assistant</h4>
+                <p style="font-size: 14px; margin-bottom: 15px;">Get instant answers about loan rates, requirements, and application process.</p>
+                <!-- Chat widget would be embedded here -->
+                <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    💬 Sidebar chat interface
+                </div>
+            </div>
+        </div>
+        
+        <div class="placement-code">
+            &lt;!-- In sidebar or aside --&gt;<br>
+            &lt;aside id="miriel-sidebar-chat"&gt;&lt;/aside&gt;<br>
+            &lt;script&gt;
+              window.MIRIEL_CHAT_CONFIG = {
+                container: '#miriel-sidebar-chat',
+                style: 'sidebar-assistant',
+                compact: true
+              };
+            &lt;/script&gt;
+        </div>
+    </div>
+
+    <!-- Demo Section 4: Full-Width Section -->
+    <div class="demo-section">
+        <h2 class="demo-title">4. Full-Width Section - Major Call-to-Action</h2>
+        
+        <div class="widget-full-width">
+            <div style="max-width: 1200px; margin: 0 auto; text-align: center; padding: 0 20px;">
+                <h2 style="color: #2563eb; margin-bottom: 20px;">Need Help? Ask Our AI Assistant</h2>
+                <p style="font-size: 18px; margin-bottom: 30px; color: #64748b;">Available 24/7 to answer questions about membership, accounts, loans, and services</p>
+                <!-- Chat widget would be embedded here -->
+                <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto;">
+                    💬 Full-width chat interface would appear here
+                </div>
+            </div>
+        </div>
+        
+        <div class="placement-code">
+            &lt;!-- Full page section --&gt;<br>
+            &lt;section id="miriel-help-section"&gt;&lt;/section&gt;<br>
+            &lt;script&gt;
+              window.MIRIEL_CHAT_CONFIG = {
+                container: '#miriel-help-section',
+                style: 'full-width-section'
+              };
+            &lt;/script&gt;
+        </div>
+    </div>
+
+    <!-- Demo Section 5: Smart Floating Card -->
+    <div class="demo-section">
+        <h2 class="demo-title">5. Smart Floating Card - Unobtrusive but Prominent</h2>
+        
+        <div class="fake-content">
+            <p>This is regular website content. Notice the floating AI assistant card on the right side of the screen...</p>
+            <br><br><br><br><br><br>
+            <p>The floating card stays visible as you scroll, but feels like part of the website design rather than a popup.</p>
+        </div>
+        
+        <div class="widget-floating-card">
+            <div style="background: #2563eb; color: white; padding: 15px; border-radius: 16px 16px 0 0; text-align: center;">
+                <strong>Teachers FCU Assistant</strong>
+            </div>
+            <div style="padding: 20px;">
+                <!-- Chat widget would be embedded here -->
+                <div style="background: #f8fafc; padding: 15px; border-radius: 8px; text-align: center;">
+                    💬 Floating chat interface
+                </div>
+            </div>
+        </div>
+        
+        <div class="placement-code">
+            &lt;!-- Fixed positioning --&gt;<br>
+            &lt;div id="miriel-floating-chat"&gt;&lt;/div&gt;<br>
+            &lt;script&gt;
+              window.MIRIEL_CHAT_CONFIG = {
+                container: '#miriel-floating-chat',
+                style: 'floating-card',
+                position: 'right-center'
+              };
+            &lt;/script&gt;
+        </div>
+    </div>
+
+    <!-- Integration Guide -->
+    <div class="demo-section" style="background: #f8fafc;">
+        <h2 class="demo-title">🚀 Implementation Guide</h2>
+        
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h3 style="color: #2563eb; margin-bottom: 15px;">Universal Implementation</h3>
+            <p style="margin-bottom: 20px;">Add this to ANY page on ANY website:</p>
+            
+            <div class="placement-code">
+&lt;!-- Step 1: Choose placement --&gt;<br>
+&lt;div id="miriel-chat-container"&gt;&lt;/div&gt;<br><br>
+
+&lt;!-- Step 2: Configure for the website --&gt;<br>
+&lt;script&gt;<br>
+  window.MIRIEL_CHAT_CONFIG = {<br>
+    tenantId: 'teachersfcu',  // Your client's ID<br>
+    style: 'hero-banner',     // Choose style<br>
+    container: '#miriel-chat-container',<br>
+    title: 'Ask Teachers FCU',<br>
+    welcomeMessage: 'How can I help you with Teachers FCU services?',<br>
+    placeholder: 'Ask about checking, loans, membership...',<br>
+    brandColor: '#2563eb'     // Match website colors<br>
+  };<br>
+&lt;/script&gt;<br><br>
+
+&lt;!-- Step 3: Load widget --&gt;<br>
+&lt;script src="https://your-domain.com/api/v1/widget/teachersfcu/embed.js"&gt;&lt;/script&gt;
+            </div>
+            
+            <h3 style="color: #2563eb; margin: 30px 0 15px;">Key Benefits</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 10px; background: white; margin: 5px 0; border-left: 4px solid #2563eb;">✅ <strong>Website-Native:</strong> Feels like part of the original website</li>
+                <li style="padding: 10px; background: white; margin: 5px 0; border-left: 4px solid #2563eb;">✅ <strong>Context-Aware:</strong> AI knows it's representing Teachers FCU</li>
+                <li style="padding: 10px; background: white; margin: 5px 0; border-left: 4px solid #2563eb;">✅ <strong>Flexible Placement:</strong> Works anywhere on any page</li>
+                <li style="padding: 10px; background: white; margin: 5px 0; border-left: 4px solid #2563eb;">✅ <strong>Brand-Consistent:</strong> Matches website colors and style</li>
+                <li style="padding: 10px; background: white; margin: 5px 0; border-left: 4px solid #2563eb;">✅ <strong>Smart Responses:</strong> Trained on Teachers FCU content</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
